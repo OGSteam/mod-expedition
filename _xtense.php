@@ -370,7 +370,11 @@ function attack_analysis($user_id, $rapport)
             return TRUE;
 
         //On regarde dans les coordonnées de l'espace personnel du joueur qui insère les données via le plugin si il fait partie des attaquants et/ou des défenseurs
-        $query = "SELECT coordinates FROM " . TABLE_USER_BUILDING . " WHERE user_id='" . $user_id . "'";
+        $query = "SELECT CONCAT(position.`galaxy`, ':', position.`system`, ':', position.`row`)"
+            . " FROM " . TABLE_USER_BUILDING . " object"
+            . " INNER JOIN " . TABLE_GAME_POSITION . " position ON position.`id` = object.`position_id`"
+            . " INNER JOIN " . TABLE_USER . " user ON user.`player_id` = object.`player_id`"
+            . " WHERE user.`id` = " . (int)$user_id;
         $result = $db->sql_query($query);
 
         $coordinates = array();
