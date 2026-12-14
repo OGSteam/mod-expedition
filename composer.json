@@ -1,5 +1,6 @@
 {
     "name": "ogsteam/mod-expedition",
+    "version": "1.2.4",
     "description": "OGSpy module that helps you to manage Expeditions",
     "type": "ogspy-mod",
     "keywords": [
@@ -27,7 +28,6 @@
             "link": "index.php",
             "active": true,
             "admin_only": false,
-            "version": "1.2.4",
             "requires_ogspy": "4.1.0"
         }
     },
