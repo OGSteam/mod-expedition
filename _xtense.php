@@ -193,7 +193,6 @@ function eXpedition_analysis($uid, $galaxy, $system, $timestamp, $content)
             logging("Ressources1 : " . $expRess[1]);
             logging("Ressources2 : " . $expRess[2]);
             //  L`attaquant obtient Antimatière (AM) 310.Extrait du journal
-            log_('debug', $expRess[2]);
             if (preg_match("/Métal/", $expRess[1])) {
                 $typeRess = 0;
                 $met = str_replace('.', '', $expRess[2]);
@@ -370,7 +369,11 @@ function attack_analysis($user_id, $rapport)
             return TRUE;
 
         //On regarde dans les coordonnées de l'espace personnel du joueur qui insère les données via le plugin si il fait partie des attaquants et/ou des défenseurs
-        $query = "SELECT coordinates FROM " . TABLE_USER_BUILDING . " WHERE user_id='" . $user_id . "'";
+        $query = "SELECT CONCAT(position.`galaxy`, ':', position.`system`, ':', position.`row`)"
+            . " FROM " . TABLE_USER_BUILDING . " object"
+            . " INNER JOIN " . TABLE_GAME_POSITION . " position ON position.`id` = object.`position_id`"
+            . " INNER JOIN " . TABLE_USER . " user ON user.`player_id` = object.`player_id`"
+            . " WHERE user.`id` = " . (int)$user_id;
         $result = $db->sql_query($query);
 
         $coordinates = array();
@@ -390,14 +393,22 @@ function attack_analysis($user_id, $rapport)
         $ships = array_fill_keys($ships, 0);
 
         $correspondance = array(
-            '202' => 'PT', '203' => 'GT',
-            '204' => 'CLE', '205' => 'CLO',
-            '206' => 'CR', '207' => 'VB',
-            '208' => 'VC', '209' => 'REC',
-            '210' => 'SE', '211' => 'BMD',
-            '212' => 'SAT', '213' => 'DST',
-            '214' => 'EDLM', '215' => 'TRA',
-            '218' => 'FAU', '219' => 'ECL'
+            '202' => 'PT',
+            '203' => 'GT',
+            '204' => 'CLE',
+            '205' => 'CLO',
+            '206' => 'CR',
+            '207' => 'VB',
+            '208' => 'VC',
+            '209' => 'REC',
+            '210' => 'SE',
+            '211' => 'BMD',
+            '212' => 'SAT',
+            '213' => 'DST',
+            '214' => 'EDLM',
+            '215' => 'TRA',
+            '218' => 'FAU',
+            '219' => 'ECL'
         );
 
         if (isset($lastRound->losses->$defenderId)) {
